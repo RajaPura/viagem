@@ -26,7 +26,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
 #map{height:min(62vw,380px);min-height:260px;border-radius:12px;background:#e9dccb}
 .km{display:flex;justify-content:space-between;color:#e9d4bd;font-size:13px;padding:8px 6px 2px;flex-wrap:wrap;gap:6px}
 .km b{color:#fff;font-size:15px}
-.piece{display:flex;gap:14px;align-items:center;margin-top:18px}
+.piece{display:flex;gap:14px;align-items:center;margin-top:14px}
 .piece img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:3px solid #fff8f0}
 .tl{padding:26px 0}
 .tl h2{font-size:32px;margin-bottom:16px}
@@ -87,7 +87,7 @@ function render(d){
     <p class="story">${esc(st.s)}</p>
     <div class="box"><div id="map" role="img" aria-label="Mapa da viagem de ${esc(d.from.name)} até ${esc(d.to.name)}"></div>
       <div class="km"><span>Desde ${esc(d.origin)}: <b id="km">0</b> km</span><span>${esc(d.carrier)}</span></div></div>
-    <div class="piece">${d.photo?`<img src="${esc(d.photo)}" alt="${esc(d.piece)}">`:""}<div><b>${esc(d.piece)}</b><br><span style="opacity:.9">Feita à mão · peça única</span></div></div>
+    ${(d.pieces||[{name:d.piece,photo:d.photo}]).map(x=>`<div class="piece">${x.photo?`<img src="${esc(x.photo)}" alt="${esc(x.name)}">`:""}<div><b>${esc(x.name)}</b><br><span style="opacity:.9">Feita à mão · peça única</span></div></div>`).join("")}
   </div></section>
   <section class="tl"><div class="wrap"><h2>A viagem até si</h2><ol>
     ${S.map((x,j)=>`<li class="${j<=i?"on":""} ${j===i?"now":""}"><span class="dot"></span><div><h3>${esc(x.t)}</h3><p class="c">${esc(x.c)}</p><p>${esc(x.s)}</p></div></li>`).join("")}
