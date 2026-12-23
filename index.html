@@ -40,6 +40,8 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-hei
 .tl li:not(.on){opacity:.45}
 .tl h3{font-size:22px}.tl p{margin:2px 0 0}.tl .c{font-size:13px;color:var(--soft)}
 footer{padding:20px 0 34px;font-size:14px;color:var(--soft)}
+.trk{display:inline-block;margin-top:4px;padding:11px 18px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:500}
+.upd{font-size:13px;color:var(--soft);margin:12px 0 0}
 .msg{padding:60px 18px;text-align:center}
 .pin{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
 .parcel{width:30px;height:24px;border-radius:5px;background:var(--gold);border:2px solid var(--ink);position:relative}
@@ -80,6 +82,7 @@ async function load(){
 }
 function render(d){
   const S=d.stages,i=Math.min(d.stage,S.length-1),st=S[i];
+  const nm=/^DPD · ([0-9A-Z]+)$/.exec(d.carrier||""),trk=nm&&i<S.length-1?"https://tracking.dpd.pt/track-and-trace?reference="+nm[1]:"";
   app.innerHTML=`
   <section class="hero"><div class="wrap">
     <p class="lbl">Olá ${esc(d.name)} · Encomenda ${esc(d.order)}</p>
@@ -90,8 +93,8 @@ function render(d){
     ${(d.pieces||[{name:d.piece,photo:d.photo}]).map(x=>`<div class="piece">${x.photo?`<img src="${esc(x.photo)}" alt="${esc(x.name)}">`:""}<div><b>${esc(x.name)}</b><br><span style="opacity:.9">Feita à mão · peça única</span></div></div>`).join("")}
   </div></section>
   <section class="tl"><div class="wrap"><h2>A viagem até si</h2><ol>
-    ${S.map((x,j)=>`<li class="${j<=i?"on":""} ${j===i?"now":""}"><span class="dot"></span><div><h3>${esc(x.t)}</h3><p class="c">${esc(x.c)}</p><p>${esc(x.s)}</p></div></li>`).join("")}
-  </ol></div></section>`;
+    ${S.map((x,j)=>`<li class="${j<=i?"on":""} ${j===i?"now":""}"><span class="dot"></span><div><h3>${esc(x.t)}</h3><p class="c">${esc(x.c)}${x.d&&j<=i?" · "+esc(x.d):""}</p><p>${esc(x.s)}</p></div></li>`).join("")}
+  </ol>${trk?`<a class="trk" href="${trk}" target="_blank" rel="noopener">Ver o detalhe na DPD</a>`:""}${d.updated?`<p class="upd">Atualizado a ${esc(d.updated)}</p>`:""}</div></section>`;
   const A=[d.from.lat,d.from.lng],B=[d.to.lat,d.to.lng];
   const m=L.map("map",{scrollWheelZoom:false,attributionControl:true});
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'© OpenStreetMap',maxZoom:18}).addTo(m);
